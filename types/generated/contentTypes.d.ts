@@ -607,6 +607,53 @@ export interface ApiNewsletterNewsletter extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiGiftCardGiftCard extends Struct.CollectionTypeSchema {
+  collectionName: 'gift_cards';
+  info: {
+    description: 'Bonos de regalo. Se crean autom\u00E1ticamente al pagarse un pedido con bono; el saldo se calcula por los pedidos pagados que lo usaron.';
+    displayName: 'gift-card';
+    pluralName: 'gift-cards';
+    singularName: 'gift-card';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    balance: Schema.Attribute.Integer;
+    buyer_email: Schema.Attribute.Email;
+    code: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    initial_amount: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    is_active: Schema.Attribute.Boolean &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::gift-card.gift-card'
+    > &
+      Schema.Attribute.Private;
+    notes: Schema.Attribute.Text;
+    order_id: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    valid_until: Schema.Attribute.Date & Schema.Attribute.Required;
+  };
+}
+
 export interface ApiOrderOrder extends Struct.CollectionTypeSchema {
   collectionName: 'orders';
   info: {
@@ -627,6 +674,8 @@ export interface ApiOrderOrder extends Struct.CollectionTypeSchema {
     discountPercent: Schema.Attribute.Integer;
     email: Schema.Attribute.Email;
     firstName: Schema.Attribute.String;
+    giftCardAmount: Schema.Attribute.Integer;
+    giftCardCode: Schema.Attribute.String;
     items: Schema.Attribute.JSON;
     labelUrl: Schema.Attribute.String;
     lastName: Schema.Attribute.String;
@@ -646,7 +695,7 @@ export interface ApiOrderOrder extends Struct.CollectionTypeSchema {
     shippingCost: Schema.Attribute.Integer;
     shippingMethod: Schema.Attribute.String;
     shippingStatus: Schema.Attribute.Enumeration<
-      ['awaiting_shipment', 'label_created']
+      ['awaiting_shipment', 'label_created', 'not_required']
     > &
       Schema.Attribute.DefaultTo<'awaiting_shipment'>;
     state: Schema.Attribute.String;
@@ -1692,6 +1741,7 @@ declare module '@strapi/strapi' {
       'api::galeria.galeria': ApiGaleriaGaleria;
       'api::history-page.history-page': ApiHistoryPageHistoryPage;
       'api::newsletter.newsletter': ApiNewsletterNewsletter;
+      'api::gift-card.gift-card': ApiGiftCardGiftCard;
       'api::order.order': ApiOrderOrder;
       'api::popup-suscripcion.popup-suscripcion': ApiPopupSuscripcionPopupSuscripcion;
       'api::product.product': ApiProductProduct;

@@ -1,0 +1,47 @@
+{
+  "kind": "collectionType",
+  "collectionName": "gift_cards",
+  "info": {
+    "singularName": "gift-card",
+    "pluralName": "gift-cards",
+    "displayName": "gift-card",
+    "description": "Bonos de regalo. Se crean automáticamente al pagarse un pedido con bono; el saldo se calcula por los pedidos pagados que lo usaron."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "code": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "initial_amount": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    },
+    "balance": {
+      "type": "integer"
+    },
+    "valid_until": {
+      "type": "date",
+      "required": true
+    },
+    "is_active": {
+      "type": "boolean",
+      "required": true,
+      "default": true
+    },
+    "buyer_email": {
+      "type": "email"
+    },
+    "order_id": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "text"
+    }
+  }
+}

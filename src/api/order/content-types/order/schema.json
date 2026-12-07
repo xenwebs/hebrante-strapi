@@ -94,8 +94,15 @@
       "default": "awaiting_shipment",
       "enum": [
         "awaiting_shipment",
-        "label_created"
+        "label_created",
+        "not_required"
       ]
+    },
+    "giftCardCode": {
+      "type": "string"
+    },
+    "giftCardAmount": {
+      "type": "integer"
     }
   }
 }
