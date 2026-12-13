@@ -14,7 +14,6 @@
   "attributes": {
     "code": {
       "type": "string",
-      "required": true,
       "unique": true
     },
     "initial_amount": {
@@ -26,8 +25,7 @@
       "type": "integer"
     },
     "valid_until": {
-      "type": "date",
-      "required": true
+      "type": "date"
     },
     "is_active": {
       "type": "boolean",

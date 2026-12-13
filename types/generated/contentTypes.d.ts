@@ -621,9 +621,7 @@ export interface ApiGiftCardGiftCard extends Struct.CollectionTypeSchema {
   attributes: {
     balance: Schema.Attribute.Integer;
     buyer_email: Schema.Attribute.Email;
-    code: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.Unique;
+    code: Schema.Attribute.String & Schema.Attribute.Unique;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -650,7 +648,7 @@ export interface ApiGiftCardGiftCard extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    valid_until: Schema.Attribute.Date & Schema.Attribute.Required;
+    valid_until: Schema.Attribute.Date;
   };
 }
 
