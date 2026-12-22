@@ -610,7 +610,7 @@ export interface ApiNewsletterNewsletter extends Struct.CollectionTypeSchema {
 export interface ApiGiftCardGiftCard extends Struct.CollectionTypeSchema {
   collectionName: 'gift_cards';
   info: {
-    description: 'Bonos de regalo. Se crean autom\u00E1ticamente al pagarse un pedido con bono; el saldo se calcula por los pedidos pagados que lo usaron.';
+    description: 'Bonos de regalo. El saldo (balance) se calcula solo: valor inicial \u2212 pedidos pagados en la p\u00E1gina \u2212 lo usado en la tienda f\u00EDsica (used_in_store).';
     displayName: 'gift-card';
     pluralName: 'gift-cards';
     singularName: 'gift-card';
@@ -648,6 +648,14 @@ export interface ApiGiftCardGiftCard extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    used_in_store: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<0>;
     valid_until: Schema.Attribute.Date;
   };
 }

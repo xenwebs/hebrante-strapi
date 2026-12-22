@@ -5,7 +5,7 @@
     "singularName": "gift-card",
     "pluralName": "gift-cards",
     "displayName": "gift-card",
-    "description": "Bonos de regalo. Se crean automáticamente al pagarse un pedido con bono; el saldo se calcula por los pedidos pagados que lo usaron."
+    "description": "Bonos de regalo. El saldo (balance) se calcula solo: valor inicial − pedidos pagados en la página − lo usado en la tienda física (used_in_store)."
   },
   "options": {
     "draftAndPublish": false
@@ -23,6 +23,11 @@
     },
     "balance": {
       "type": "integer"
+    },
+    "used_in_store": {
+      "type": "integer",
+      "default": 0,
+      "min": 0
     },
     "valid_until": {
       "type": "date"
